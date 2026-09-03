@@ -70,5 +70,14 @@ export const projectsData = [
     link: "https://homebuyer-mini-games.vercel.app/",
     github: "https://github.com/YashMehta2/homebuyer-mini-games",
     type: "React Ed-Tech Game"
+  },
+  {
+    id: 8,
+    title: "InboxTriage",
+    img: homebuyerMiniGames,
+    summary: "An agentic customer support triage system for small business vendors. It reads real incoming customer emails, detects language (including Hindi, Hinglish, and Spanish), classifies urgency and category, drafts a reply grounded in the business's actual policies, verifies the draft against those policies before it reaches a human, and lets the business owner approve, edit, or reject it. Approving a message sends a real reply email.",
+    link: "https://homebuyer-mini-games.vercel.app/",
+    github: "https://github.com/YashMehta2/inbox-triage-ai-backend",
+    type: "React Ed-Tech Game"
   }
 ];
