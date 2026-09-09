@@ -76,7 +76,7 @@ export const projectsData = [
     title: "InboxTriage",
     img: homebuyerMiniGames,
     summary: "An agentic customer support triage system for small business vendors. It reads real incoming customer emails, detects language (including Hindi, Hinglish, and Spanish), classifies urgency and category, drafts a reply grounded in the business's actual policies, verifies the draft against those policies before it reaches a human, and lets the business owner approve, edit, or reject it. Approving a message sends a real reply email.",
-    link: "https://homebuyer-mini-games.vercel.app/",
+    link: "https://inbox-triage-ai-backend.vercel.app/docs",
     github: "https://github.com/YashMehta2/inbox-triage-ai-backend",
     type: "AI Support Dashboard"
   }
