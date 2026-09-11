@@ -1,5 +1,13 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { useRouter } from 'next/router';
 import { motion, AnimatePresence } from 'framer-motion';
+import ReactMarkdown from 'react-markdown';
+
+const SUGGESTIONS = [
+  "What are your top projects?",
+  "Frontend and backend skills?",
+  "How can I connect with you?"
+];
 
 const ChatIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -16,6 +24,19 @@ const CloseIcon = () => (
 
 const Chatbot = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const router = useRouter();
+
+  useEffect(() => {
+    const handleRouteChange = () => {
+      setIsOpen(false);
+    };
+
+    router.events.on('routeChangeStart', handleRouteChange);
+
+    return () => {
+      router.events.off('routeChangeStart', handleRouteChange);
+    };
+  }, [router.events]);
   const [messages, setMessages] = useState([
     { role: 'model', text: "Hi! I'm Yash's AI assistant. Ask me anything about his skills, experience, or projects!" }
   ]);
@@ -33,13 +54,13 @@ const Chatbot = () => {
     }
   }, [messages, isOpen]);
 
-  const handleSend = async (e) => {
+  const handleSend = async (e, directText = null) => {
     e?.preventDefault();
-    if (!input.trim() || isLoading) return;
+    const messageToSend = directText || input.trim();
+    if (!messageToSend || isLoading) return;
 
-    const userMessage = input.trim();
-    setInput('');
-    setMessages(prev => [...prev, { role: 'user', text: userMessage }]);
+    if (!directText) setInput('');
+    setMessages(prev => [...prev, { role: 'user', text: messageToSend }]);
     setIsLoading(true);
 
     try {
@@ -47,7 +68,7 @@ const Chatbot = () => {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          message: userMessage,
+          message: messageToSend,
           history: messages.filter(m => m.role !== 'model' || m.text !== "Hi! I'm Yash's AI assistant. Ask me anything about his skills, experience, or projects!")
         })
       });
@@ -68,15 +89,15 @@ const Chatbot = () => {
   };
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 sm:bottom-8 sm:right-8">
+    <div className="fixed bottom-4 right-4 z-50 sm:bottom-8 sm:right-8 flex flex-col items-end">
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 50, scale: 0.9 }}
+            initial={{ opacity: 0, y: 50, scale: 0.9, transformOrigin: 'bottom right' }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 50, scale: 0.9 }}
             transition={{ duration: 0.2 }}
-            className="mb-4 w-[90vw] max-w-[350px] sm:w-[350px] bg-light dark:bg-dark border-2 border-dark dark:border-light rounded-2xl shadow-xl flex flex-col overflow-hidden"
+            className="mb-4 w-[90vw] max-w-[350px] sm:w-[350px] bg-light dark:bg-dark border-2 border-dark dark:border-light rounded-2xl shadow-xl flex flex-col overflow-hidden origin-bottom-right"
             style={{ height: '450px', maxHeight: '80vh' }}
           >
             {/* Header */}
@@ -100,9 +121,38 @@ const Chatbot = () => {
                       : 'bg-gray-200 dark:bg-gray-700 text-dark dark:text-light self-start rounded-tl-none'
                   }`}
                 >
-                  {msg.text}
+                  {msg.role === 'model' ? (
+                    <ReactMarkdown
+                      components={{
+                        a: ({ node, ...props }) => <a {...props} target="_blank" rel="noopener noreferrer" className="text-primary dark:text-primaryDark underline font-semibold" />,
+                        strong: ({ node, ...props }) => <strong {...props} className="font-bold text-primary dark:text-primaryDark" />,
+                        p: ({ node, ...props }) => <p {...props} className="m-0" />
+                      }}
+                    >
+                      {msg.text}
+                    </ReactMarkdown>
+                  ) : (
+                    msg.text
+                  )}
                 </div>
               ))}
+              
+              {/* Suggestion Chips */}
+              {!isLoading && messages.length < 4 && (
+                <div className="flex flex-col gap-2 self-start mt-2 items-start">
+                  <p className="text-xs text-gray-500 dark:text-gray-400 mb-1 ml-1">Suggested questions:</p>
+                  {SUGGESTIONS.map((sug, idx) => (
+                    <button
+                      key={idx}
+                      onClick={() => handleSend(null, sug)}
+                      className="text-left text-xs bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 text-dark dark:text-light px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors shadow-sm"
+                    >
+                      {sug}
+                    </button>
+                  ))}
+                </div>
+              )}
+
               {isLoading && (
                 <div className="bg-gray-200 dark:bg-gray-700 text-dark dark:text-light self-start rounded-xl rounded-tl-none p-3 max-w-[85%] text-sm flex gap-1">
                   <motion.span animate={{ opacity: [0.3, 1, 0.3] }} transition={{ repeat: Infinity, duration: 1.2 }}>.</motion.span>
@@ -145,7 +195,7 @@ const Chatbot = () => {
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
             onClick={() => setIsOpen(true)}
-            className="bg-primary dark:bg-primaryDark text-light p-4 rounded-full shadow-lg border-2 border-dark dark:border-light flex items-center justify-center"
+            className="absolute bottom-0 right-0 bg-primary dark:bg-primaryDark text-light p-4 rounded-full shadow-lg border-2 border-dark dark:border-light flex items-center justify-center origin-center"
             aria-label="Open Chat"
           >
             <ChatIcon />
