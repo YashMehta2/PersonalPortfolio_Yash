@@ -93,4 +93,51 @@
   .redjourney {
     margin-left: 55.2%;
   }
+
+  .carousel__slideimage {
+    width: min(85vw, 320px);
+    height: min(85vw, 320px);
+  }
+}
+
+/* Mobile landscape optimizations: keep desktop and portrait layouts untouched */
+@media (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+  .hero-landscape-row {
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 1.5rem;
+  }
+
+  .hero-landscape-media {
+    width: 40% !important;
+    max-width: none !important;
+  }
+
+  .hero-landscape-media img {
+    max-height: 68vh;
+    width: auto;
+    margin-inline: auto;
+  }
+
+  .hero-landscape-content {
+    width: 60% !important;
+    text-align: left !important;
+    align-items: flex-start !important;
+  }
+
+  .hero-landscape-content h1 {
+    text-align: left !important;
+    font-size: 1.75rem !important;
+    line-height: 1.2 !important;
+  }
+
+  .hero-landscape-content p {
+    font-size: 0.9375rem !important;
+    margin-top: 0.5rem !important;
+    margin-bottom: 0.75rem !important;
+  }
+
+  .hero-landscape-actions {
+    align-self: flex-start !important;
+  }
 }

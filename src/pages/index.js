@@ -18,31 +18,31 @@ export default function Home() {
       <TransitionEffect />
 
       <main className="flex items-center text-dark w-full min-h-screen dark:text-light">
-        <Layout className="pt-0 md:pt-16 sm:pt-8">
-          <div className="flex items-center justify-between w-full lg:flex-col">
-            <div className="w-1/2">
+        <Layout className="pt-0 md:pt-8 sm:pt-4">
+          <div className="flex items-center justify-between w-full lg:flex-col hero-landscape-row">
+            <div className="w-1/2 lg:w-full lg:max-w-md lg:mx-auto lg:mb-6 md:mb-4 hero-landscape-media">
               <Image
                 src={profilePic}
                 alt="Yash Mehta"
                 className="w-full h-auto lg:w-full lg:inline-block md:inline-block md:w-full"
               />
             </div>
-            <div className="w-1/2 flex flex-col items-center self-center lg:w-full lg:text-center">
+            <div className="w-1/2 flex flex-col items-center self-center lg:w-full lg:text-center hero-landscape-content">
               <AnimatedText
                 text="Turning Vision Into Reality With Code And Design."
-                className="!text-6xl !text-left xl:!text-5xl lg:!text-center lg:!text-6xl md:!text-5xl sm:!text-3xl text-dark dark:text-light"
+                className="!text-6xl !text-left xl:!text-5xl lg:!text-center lg:!text-6xl md:!text-4xl sm:!text-3xl xs:!text-2xl text-dark dark:text-light"
               />
-              <p className="my-4 text-2xl lg:text-xl md:text-lg sm:text-base font-medium text-dark/75 dark:text-light/75">
+              <p className="my-4 text-2xl lg:text-xl md:text-base sm:text-sm font-medium text-dark/75 dark:text-light/75">
                 As a skilled Frontend Software Engineer, I am dedicated to
                 turning ideas into innovative applications. Explore my latest
                 projects and articles, showcasing my expertise in Software
                 Development, Web development and App Development.
               </p>
-              <div className="flex items-center self-start mt-2 lg:self-center ">
+              <div className="flex items-center self-start mt-2 lg:self-center hero-landscape-actions">
                 <Link
                   href="/Resume-YashMehta.pdf"
                   target={"_blank"}
-                  className="flex items-center xs:text-base dark:bg-light dark:text-dark hover:dark:bg-dark hover:dark:text-light hover:dark:border-light bg-dark text-light p-2.5 px-6 md:px-4 md:p-2 sm:px-3 rounded-lg text-2xl lg:text-xl md:text-lg font-semibold hover:bg-light hover:text-dark border-2 border-solid border-transparent hover:border-dark shadow-lg hover:shadow-xl transition-all"
+                  className="flex items-center dark:bg-light dark:text-dark hover:dark:bg-dark hover:dark:text-light hover:dark:border-light bg-dark text-light p-2.5 px-6 md:px-4 md:p-2 sm:px-3 rounded-lg text-2xl lg:text-xl md:text-base sm:text-sm font-semibold hover:bg-light hover:text-dark border-2 border-solid border-transparent hover:border-dark shadow-lg hover:shadow-xl transition-all"
                   download={true}
                 >
                   Resume <LinkArrow className={"w-6 ml-1 sm:w-5 xs:w-4"} />
@@ -50,7 +50,7 @@ export default function Home() {
                 <Link
                   href="mailto:myash299@gmail.com"
                   target={"_blank"}
-                  className="ml-6 md:ml-4 sm:ml-2 text-2xl lg:text-xl md:text-lg sm:text-base font-semibold capitalize text-dark underline dark:text-light hover:text-primary dark:hover:text-primaryDark transition-colors"
+                  className="ml-6 md:ml-4 sm:ml-3 text-2xl lg:text-xl md:text-base sm:text-sm font-semibold capitalize text-dark underline dark:text-light hover:text-primary dark:hover:text-primaryDark transition-colors"
                 >
                   Contact
                 </Link>

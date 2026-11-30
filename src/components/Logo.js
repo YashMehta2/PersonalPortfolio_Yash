@@ -6,9 +6,9 @@ const MotionLInk = motion(Link); //motion allows you to add animation and motion
 
 const Logo = () => {
   return (
-    <div className="flex items-center justify-center mt-2 xs:hidden">
+    <div className="flex items-center justify-center mt-2">
       <MotionLInk
-        className="w-16 h-16 bg-dark text-light flex items-center justify-center rounded-full text-1xl font-bold border border-solid border-transparent dark:border-light"
+        className="w-16 h-16 md:w-14 md:h-14 sm:w-12 sm:h-12 sm:text-sm bg-dark text-light flex items-center justify-center rounded-full text-1xl font-bold border border-solid border-transparent dark:border-light"
         // If the user hovers his mouse over the text, the backgorund color of that div will keep changing
         whileHover={{
           backgroundColor: [

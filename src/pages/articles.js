@@ -69,42 +69,38 @@ const Articles = () => {
   ];
   return (
     <>
-      <div className="my-64 overflow-hidden">
-        <div style={{ paddingBottom: "100px" }}>
-          <h2 className="font-bold text-8xl mb-32 w-full text-center dark:text-white">
+      <div className="my-64 lg:my-32 sm:my-16 overflow-hidden">
+        <div className="pb-[100px] md:pb-10">
+          <h2 className="font-bold text-8xl md:text-5xl sm:text-4xl mb-32 md:mb-12 w-full text-center dark:text-white">
             Journey
           </h2>
         </div>
         <div
           ref={ref}
-          className="w-full relative "
+          className="w-full relative px-4"
           style={{ paddingTop: "100px" }}
         >
           <motion.div
             style={{
               scaleY: scrollYProgress,
-              left: "50.4%",
               top: "-40px",
             }}
-            className="absolute w-[4px] h-full bg-dark origin-top dark:bg-light "
+            className="absolute left-[50.4%] md:left-4 w-[4px] h-full bg-dark origin-top dark:bg-light"
           />
           {Info.map((index, key) => {
             const even = (key + 1) % 2 === 0; // Check if the index is even
             return (
-              <>
+              <React.Fragment key={key}>
                 {/* If the key is even display the content on the right hand side or else if the key is odd display the content on the lft hand side */}
                 {even ? (
                   <motion.ul
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     transition={{ delay: 0.15 }}
-                    className="w-[30%] flex flex-col text-center ml-4 bg-red-500 p-10 rounded-lg my-10 dark:bg-red-20000000
-                    +m-3.5"
-                    style={{ marginLeft: "644px" }}
+                    className="w-[30%] lg:w-[40%] md:w-[calc(100%-3rem)] flex flex-col text-center ml-[644px] lg:ml-[54%] md:ml-8 bg-red-500 p-10 md:p-6 rounded-lg my-10 dark:bg-red-200"
                   >
                     {/* Call the function described above */}
                     <Details
-                      key={key}
                       time={index.time}
                       type={index.type}
                       info={index.info}
@@ -115,18 +111,16 @@ const Articles = () => {
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     transition={{ delay: 0.15 }}
-                    className="w-[30%] flex flex-col text-center ml-4 bg-blue-500 p-10 rounded-lg my-10 dark:bg-blue-200"
-                    style={{ marginLeft: "246px" }}
+                    className="w-[30%] lg:w-[40%] md:w-[calc(100%-3rem)] flex flex-col text-center ml-[246px] lg:ml-[6%] md:ml-8 bg-blue-500 p-10 md:p-6 rounded-lg my-10 dark:bg-blue-200"
                   >
                     <Details
-                      key={key}
                       time={index.time}
                       type={index.type}
                       info={index.info}
                     />
                   </motion.ul>
                 )}
-              </>
+              </React.Fragment>
             );
           })}
         </div>

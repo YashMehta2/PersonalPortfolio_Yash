@@ -3,9 +3,9 @@ import React from "react";
 const TestimonialCard = ({ name, role, review, title, date }) => {
   return (
     <div
-      className="w-full flex flex-col items-start justify-between rounded-2xl border border-solid border-dark bg-light p-8 relative dark:bg-dark dark:border-light h-full"
+      className="w-full flex flex-col items-start justify-between rounded-2xl border border-solid border-dark bg-light p-8 sm:p-6 xs:p-5 relative dark:bg-dark dark:border-light h-full"
     >
-      <div className="absolute top-0 -right-3 -z-10 w-[101%] h-[103%] rounded-[2rem] bg-dark rounded-br-3xl dark:bg-light" />
+      <div className="absolute top-0 -right-3 sm:-right-2 -z-10 w-[101%] h-[103%] rounded-[2rem] bg-dark rounded-br-3xl dark:bg-light" />
       
       <div className="flex items-center mb-4">
         <div className="w-12 h-12 rounded-full bg-dark/10 dark:bg-light/10 flex items-center justify-center mr-4">
@@ -57,11 +57,11 @@ const Testimonials = () => {
   ];
 
   return (
-    <div className="mt-32">
-      <h2 className="font-bold text-6xl mb-16 w-full text-center lg:text-5xl md:text-4xl">
+    <div className="mt-32 md:mt-20 sm:mt-16">
+      <h2 className="font-bold text-6xl mb-16 w-full text-center lg:text-5xl md:text-4xl sm:text-3xl sm:mb-10">
         What People Say
       </h2>
-      <div className="grid grid-cols-12 gap-16 gap-y-24">
+      <div className="grid grid-cols-12 gap-16 gap-y-24 md:gap-8 md:gap-y-12 sm:gap-4 sm:gap-y-8">
         {testimonials.map((t, index) => (
           <div key={index} className="col-span-4 lg:col-span-6 md:col-span-12">
             <TestimonialCard {...t} index={index} />
