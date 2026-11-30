@@ -98,7 +98,7 @@ function Oss() {
         <title>Project</title>
       </Head>
       <TransitionEffect />
-      <Layout className="pt-16">
+      <Layout className="pt-16 md:pt-10 sm:pt-6">
         <Project />
       </Layout>
     </>

@@ -12,8 +12,7 @@ const Lilicons = ({ reference, className }) => {
   return (
     <>
       <figure
-        className="absolute stroke-dark dark:stroke-light"
-        style={{ left: "47.6%" }}
+        className="absolute left-[47.6%] md:hidden stroke-dark dark:stroke-light"
       >
         <svg
           className="-rotate-90"

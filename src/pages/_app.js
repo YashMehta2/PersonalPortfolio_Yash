@@ -25,7 +25,7 @@ export default function App({ Component, pageProps }) {
   return (
     <>
       <main
-        className={`${montserrat.variable} font-mont bg-light w-full min-h-screen dark:bg-dark`}
+        className={`${montserrat.variable} font-mont bg-light w-full min-h-screen dark:bg-dark overflow-x-clip`}
       >
         <Navbar />
         {/*  mode="wait" will wait for exit animations to complete */}
