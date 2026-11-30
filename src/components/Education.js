@@ -8,16 +8,18 @@ const Details = ({ info, type, time, place }) => {
   return (
     <li
       ref={ref}
-      className="my-8 first:mt-0 last:mb-0 w-[60%] mx-auto flex flex-col items-center justify-between"
+      className="my-8 first:mt-0 last:mb-0 w-[60%] mx-auto flex flex-col items-center justify-between md:items-start md:w-[calc(100%-64px)] md:ml-auto md:mr-0 md:pl-2 xs:w-[calc(100%-44px)] xs:pl-1"
       style={{ textAlign: "left" }}
     >
       <Lilcon reference={ref} />
       <motion.div whileInView={{ y: 0 }}>
-        <h3 className="capitalize font-bold text-2xl ">{type}</h3>
-        <span className="capitalize font-medium text-dark/75 dark:text-light/75">
+        <h3 className="capitalize font-bold text-2xl sm:text-xl xs:text-lg">
+          {type}
+        </h3>
+        <span className="capitalize font-medium text-dark/75 dark:text-light/75 xs:text-sm">
           {time} | {place}
         </span>
-        <p className="font-medium w-full">{info}</p>
+        <p className="font-medium w-full md:text-sm">{info}</p>
       </motion.div>
     </li>
   );
@@ -31,17 +33,20 @@ const Education = () => {
   });
   return (
     <>
-      <div className="my-20">
-        <AnimatedText text="Education" className="text-4xl mb-16 " />
+      <div className="my-20 sm:my-12">
+        <AnimatedText
+          text="Education"
+          className="text-4xl mb-16 md:!text-4xl sm:!text-3xl md:mb-12 sm:mb-8"
+        />
         <div
           ref={ref}
-          className="w-[75%] mx-auto relative dark:text-primaryDark"
+          className="w-[75%] mx-auto relative dark:text-primaryDark lg:w-[90%] md:w-full"
         >
           <motion.div
             style={{ scaleY: scrollYProgress }}
-            className="absolute left-9 top-0 w-[4px] h-full bg-dark origin-top dark:bg-light "
+            className="absolute left-9 top-0 w-[4px] h-full bg-dark origin-top dark:bg-light md:w-[2px] md:left-[29px] xs:left-[19px]"
           />
-          <ul className="w-full flex flex-col justify-between items-start ml-4">
+          <ul className="w-full flex flex-col justify-between items-start ml-4 xs:ml-2">
             <Details
               type="Master Of Science In Computer and Information Sciences"
               time="2024-2026"

@@ -71,7 +71,7 @@ const Project = () => {
 
   return (
     <>
-      <main className="w-full max-w-[90rem] mx-auto mb-24 flex flex-col items-center justify-center dark:text-light mt-4 px-8 lg:px-6 md:px-4 sm:px-2">
+      <main className="w-full max-w-[90rem] mx-auto mb-24 sm:mb-12 flex flex-col items-center justify-center dark:text-light mt-4 px-8 lg:px-0">
         <div className="w-full grid grid-cols-3 xl:grid-cols-2 md:grid-cols-1 gap-8 lg:gap-6 md:gap-4">
           {shuffledProjects.map((project) => (
             <ProjectCard

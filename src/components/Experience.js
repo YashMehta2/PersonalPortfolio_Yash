@@ -7,11 +7,11 @@ const Details = ({ position, company, companyLink, time, address, work }) => {
   return (
     <li
       ref={ref}
-      className="my-8 first:mt-0 last:mb-0 w-[60%] mx-auto flex flex-col items-start justify-between"
+      className="my-8 first:mt-0 last:mb-0 w-[60%] mx-auto flex flex-col items-start justify-between md:w-[calc(100%-64px)] md:ml-auto md:mr-0 md:pl-2 xs:w-[calc(100%-44px)] xs:pl-1"
     >
       <Lilcon reference={ref} />
       <motion.div whileInView={{ y: 0 }}>
-        <h3 className="font-bold text-2xl ">
+        <h3 className="font-bold text-2xl sm:text-xl xs:text-lg">
           {position}&nbsp;{" "}
           <a
             href={companyLink}
@@ -21,10 +21,10 @@ const Details = ({ position, company, companyLink, time, address, work }) => {
             @{company}
           </a>{" "}
         </h3>
-        <span className="capitalize font-medium text-dark/75 dark:text-light/75">
+        <span className="capitalize font-medium text-dark/75 dark:text-light/75 xs:text-sm">
           {time} | {address}
         </span>
-        <p className="font-medium w-full">{work}</p>
+        <p className="font-medium w-full md:text-sm">{work}</p>
       </motion.div>
     </li>
   );
@@ -38,19 +38,19 @@ const Experience = () => {
   });
   return (
     <>
-      <div className="mt-30 mb-64">
-        <h2 className="font-bold text-6xl mb-32 w-full text-center dark:text-light">
+      <div className="mt-30 mb-64 lg:mt-20 lg:mb-28 sm:mt-16 sm:mb-16">
+        <h2 className="font-bold text-6xl mb-32 w-full text-center dark:text-light md:text-4xl sm:text-3xl md:mb-16 sm:mb-10">
           Experience
         </h2>
         <div
           ref={ref}
-          className="w-[75%] mx-auto relative dark:text-primaryDark"
+          className="w-[75%] mx-auto relative dark:text-primaryDark lg:w-[90%] md:w-full"
         >
           <motion.div
             style={{ scaleY: scrollYProgress }}
-            className="absolute left-9 top-0 w-[4px] h-full bg-dark origin-top dark:bg-light "
+            className="absolute left-9 top-0 w-[4px] h-full bg-dark origin-top dark:bg-light md:w-[2px] md:left-[29px] xs:left-[19px]"
           />
-          <ul className="w-full flex flex-col justify-between items-start ml-4">
+          <ul className="w-full flex flex-col justify-between items-start ml-4 xs:ml-2">
             <Details
               position="Software Engineer"
               companyLink="https://orangehousing.com/"
