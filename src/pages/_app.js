@@ -1,5 +1,6 @@
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
+import Chatbot from "@/components/Chatbot";
 import "@/styles/globals.css";
 import { AnimatePresence, useScroll, useSpring, motion } from "framer-motion";
 import { Montserrat } from "next/font/google";
@@ -38,6 +39,7 @@ export default function App({ Component, pageProps }) {
             style={{ scaleX }}
           />
         </AnimatePresence>
+        <Chatbot />
         <Footer />
       </main>
     </>
