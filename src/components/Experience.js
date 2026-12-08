@@ -92,7 +92,7 @@ const Experience = () => {
               address="Queens, New York"
               work="Frontend Development Intern delivering responsive UIs, robust RESTful APIs, and scalable server-side logic with React.js, Node.js, and Express."
             />
-            <Details
+            {/* <Details
               position="Software Developer Intern"
               companyLink="https://www.openspaceservices.com/"
               company="Openspace services PVT. LTD"
@@ -107,6 +107,14 @@ const Experience = () => {
               time="January 2022 – June 2022"
               address="Mumbai, India"
               work="Designed user interfaces and user experiences for various web and mobile applications. Conducted user testing and iterated on designs for improved usability."
+            /> */}
+            <Details
+              position="Software Engineer"
+              companyLink="https://investmenthouse.co.in/"
+              company="Investment House"
+              time="Feb 2022 – April 2024"
+              address="Mumbai, Maharashtra"
+              work="Full-Stack Software Engineer building data-driven web portals, investment scheme dashboards, and automated document workflows with React.js, TypeScript, and Python."
             />
           </ul>
         </div>
